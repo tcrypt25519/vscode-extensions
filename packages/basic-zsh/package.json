@@ -1,0 +1,58 @@
+{
+  "name": "basic-zsh",
+  "displayName": "basic ZSH",
+  "publisher": "tcrypt",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tcrypt25519/basic-zsh.git"
+  },
+  "license": "MIT",
+  "description": "Zsh support with advanced features like comment toggling.",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.145.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "zsh",
+        "aliases": [
+          "Zsh",
+          "Z Shell"
+        ],
+        "extensions": [
+          ".zsh",
+          ".zshrc",
+          ".zshenv",
+          ".zlogin",
+          ".zprofile",
+          ".aliases",
+          ".aliases.local",
+          ".environment",
+          ".environment.local",
+          ".environment.xtal",
+          ".functions",
+          ".functions.local",
+          ".exam"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "zsh",
+        "scopeName": "source.zsh",
+        "path": "./src/syntax/zsh.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "zsh",
+        "path": "./src/snippets/zsh.code-snippets"
+      }
+    ]
+  }
+}

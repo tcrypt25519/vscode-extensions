@@ -1,0 +1,278 @@
+{
+	"!=": {
+		"prefix": "!=",
+		"body": "if (( \"\\$${1:condition}\" != ${2:#number} )); then\n\t${0:#statements}\nelse  \n\t${3:#statements}\nfi",
+		"description": "!=",
+		"scope": "source.zsh"
+	},
+	"hash": {
+		"prefix": "hash",
+		"body": "###############################################################################",
+		"description": "80 hash",
+		"scope": "source.zsh"
+	},
+	">": {
+		"prefix": ">",
+		"body": "if (( \"\\$${1:condition}\" > ${2:#number} )); then\n\t${0:#statements}\nelse  \n\t${3:#statements}\nfi",
+		"description": "<",
+		"scope": "source.zsh"
+	},
+	"<=": {
+		"prefix": "<=",
+		"body": "if (( \"\\$${1:condition}\" <= ${2:#number} )); then\n\t${0:#statements}\nelse  \n\t${3:#statements}\nfi",
+		"description": "<=",
+		"scope": "source.zsh"
+	},
+	"==": {
+		"prefix": "==",
+		"body": "if (( \"\\$${1:condition}\" == ${2:#number} )); then\n\t${0:#statements}\nelse  \n\t${3:#statements}\nfi",
+		"description": "==",
+		"scope": "source.zsh"
+	},
+	">1": {
+		"prefix": ">",
+		"body": "if (( \"\\$${1:condition}\" > ${2:#number} )); then\n\t${0:#statements}\nelse  \n\t${3:#statements}\nfi",
+		"description": ">",
+		"scope": "source.zsh"
+	},
+	">=": {
+		"prefix": ">=",
+		"body": "if (( \"\\$${1:condition}\" >= ${2:#number} )); then\n\t${0:#statements}\nelse  \n\t${3:#statements}\nfi",
+		"description": ">=",
+		"scope": "source.zsh"
+	},
+	"GPL": {
+		"prefix": "GPL",
+		"body": "# ${0:shell script name}  ${1:shell script function}\n\nversion=\"0.0.1\"\n\n\n###############################################################################\n \n#  Created by ${TM_USERNAME} on ${TM_DATE}.\n#  Copyright (c) ${TM_YEAR}. All rights reserved.\n\n\n#    This program is free software; you can redistribute it and/or modify\n#    it under the terms of the GNU General Public License as published by\n#    the Free Software Foundation; either version 2 of the License, or\n#    (at your option) any later version.\n#\n#    This program is distributed in the hope that it will be useful,\n#    but WITHOUT ANY WARRANTY; without even the implied warranty of\n#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the\n#    GNU General Public License for more details.\n#\n#    You should have received a copy of the GNU General Public License\n#    along with this program; if not, write to the Free Software\n#    Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301\n#    USA\n#    \n#    cf. URL:   http://www.fsf.org/licensing/licenses/gpl.html\n#\n###############################################################################\n\n",
+		"description": "GPL",
+		"scope": "source.zsh"
+	},
+	"here": {
+		"prefix": "here",
+		"body": "<<-${2:'${1:TOKEN}'}\r\n\t$0\n${1/['\"`](.+)['\"`]/$1/}",
+		"description": "Here Document",
+		"scope": "source.zsh"
+	},
+	"ask": {
+		"prefix": "ask",
+		"body": " \nprint -n \"${1:Generic question}? [y/N] \"\n\nuser_task_yes=( ${2:commands to execute if answer is yes }  )\nuser_task_no=( ${3:commands to execute if answer is no } )\n\ntimeout=30 # second until default answer takes effect\n\nfunction querry_user {\n        answer=\"\"\n        read -t \\$timeout -A answer\n\n        if [[ \\$answer[1] == (y|Y) ]]; then\n            \\$user_task_yes\n            answer=\"\"\n        else\n            \\$user_task_no\n            answer=\"\"\n        fi\n}    \n \n# Execute the command:\nquerry_user",
+		"description": "ask",
+		"scope": "source.zsh"
+	},
+	"blink": {
+		"prefix": "blink",
+		"body": "\\e[5m ",
+		"description": "blink on",
+		"scope": "source.zsh"
+	},
+	"bold": {
+		"prefix": "bold",
+		"body": "\\e[1m ",
+		"description": "bold",
+		"scope": "source.zsh"
+	},
+	"case": {
+		"prefix": "case",
+		"body": "case   ${1:word} in\n\t( ${2:pattern} )\n\t\t$0;;\nesac",
+		"description": "case … esac zsh",
+		"scope": "source.zsh"
+	},
+	"catin": {
+		"prefix": "catin",
+		"body": "${0:variable}=\"\\$(<${1:filename})\"",
+		"description": "catin",
+		"scope": "source.zsh"
+	},
+	"sub": {
+		"prefix": "sub",
+		"body": "\\$( ${0: unix command } )\n ",
+		"description": "command substitution",
+		"scope": "source.zsh"
+	},
+	"elif": {
+		"prefix": "elif",
+		"body": "elif [[ ${1:condition} ]]; then\n\t${0:#statements}",
+		"description": "elif …",
+		"scope": "source.zsh"
+	},
+	"elif1": {
+		"prefix": "elif",
+		"body": "elif [[ ${1:condition} ]]; then\n\t${0:#statements}",
+		"description": "elif",
+		"scope": "source.zsh"
+	},
+	"fg": {
+		"prefix": "fg",
+		"body": "\\e[30m ",
+		"description": "fg_black",
+		"scope": "source.zsh"
+	},
+	"fg1": {
+		"prefix": "fg",
+		"body": "\\e[34m ",
+		"description": "fg_blue",
+		"scope": "source.zsh"
+	},
+	"fg2": {
+		"prefix": "fg",
+		"body": "\\e[36m ",
+		"description": "fg_cyan",
+		"scope": "source.zsh"
+	},
+	"fg3": {
+		"prefix": "fg",
+		"body": "\\e[32m ",
+		"description": "fg_green",
+		"scope": "source.zsh"
+	},
+	"fg4": {
+		"prefix": "fg",
+		"body": "\\e[35m ",
+		"description": "fg_magenta",
+		"scope": "source.zsh"
+	},
+	"fg5": {
+		"prefix": "fg",
+		"body": "\\e[31m ",
+		"description": "fg_red",
+		"scope": "source.zsh"
+	},
+	"fg6": {
+		"prefix": "fg",
+		"body": "\\e[37m ",
+		"description": "fg_white",
+		"scope": "source.zsh"
+	},
+	"fg7": {
+		"prefix": "fg",
+		"body": "\\e[33m ",
+		"description": "fg_yellow",
+		"scope": "source.zsh"
+	},
+	"for": {
+		"prefix": "for",
+		"body": "for (( i = 0; i < ${1:10}; i++ )); do\n\t${0:#statements}\ndone",
+		"description": "for … done",
+		"scope": "source.zsh"
+	},
+	"foreach": {
+		"prefix": "foreach",
+		"body": "foreach ${1:file} in ${2:selection}\n\t${0:#operation goes here}\nend",
+		"description": "foreach",
+		"scope": "source.zsh"
+	},
+	"ifd": {
+		"prefix": "ifd",
+		"body": "if [[ -d \"${1:/path/to/directory}\" ]]; then\n\t${0:#statements}\nelse  \n\t${2:#statements}\nfi",
+		"description": "if [[ -d",
+		"scope": "source.zsh"
+	},
+	"if=": {
+		"prefix": "if=",
+		"body": "if [[ \"\\$${1:integer}\" -eq 42 ]]; then\n\t${0:#statements}\nelse  \n\t${2:#statements}\nfi\n\n ",
+		"description": "if [[ -eq",
+		"scope": "source.zsh"
+	},
+	"iff": {
+		"prefix": "iff",
+		"body": "if [[ -f \"${1:/path/to/file}\" ]]; then\n\t${0:#statements}\nelse  \n\t${2:#statements}\nfi",
+		"description": "if [[ -f",
+		"scope": "source.zsh"
+	},
+	"ifn": {
+		"prefix": "ifn",
+		"body": "if [[ -n \"\\$${1:condition}\" ]]; then\n\t${0:#statements}\nelse  \n\t${2:#statements}\nfi",
+		"description": "if [[ -n",
+		"scope": "source.zsh"
+	},
+	"ifx": {
+		"prefix": "ifx",
+		"body": "if [[ -x \"${1:/path/to/executable}\" ]]; then\n\t${0:#statements}\nelse  \n\t${2:#statements}\nfi",
+		"description": "if [[ -x",
+		"scope": "source.zsh"
+	},
+	"ifz": {
+		"prefix": "ifz",
+		"body": "if [[ -z \"\\$${1:condition}\" ]]; then\n\t${0:#statements}\nelse  \n\t${2:#statements}\nfi",
+		"description": "if [[ -z",
+		"scope": "source.zsh"
+	},
+	"if": {
+		"prefix": "if",
+		"body": "if [[ ${1:condition} ]]; then\n\t${0:#statements}\nfi",
+		"description": "if ... fi",
+		"scope": "source.zsh"
+	},
+	"ife": {
+		"prefix": "ife",
+		"body": "if [[ ${1:condition} ]]; then\n\t${0:#statements}\nelif [[ ${1:condition} ]]; then\n\t${0:#statements}\nelse  \n\t${0:#statements}\nfi",
+		"description": "if elif else fi",
+		"scope": "source.zsh"
+	},
+	"looper": {
+		"prefix": "looper",
+		"body": "LIMIT=\\$# \nfor ((i = 1; i <= \\$LIMIT; i++ )) do\n    eval file=\"\\\\\\$\\$i\"\n    ${0:   print \\$file  }\ndone",
+		"description": "iterate",
+		"scope": "source.zsh"
+	},
+	"osalist": {
+		"prefix": "osalist",
+		"body": "\n# Function to display a selection list of items\n# The list must be provided as arguments to the function\n\nfunction osa_choose_list {\n\nif [[ -z \\$prompt_text ]];then\n    prompt_text=( Choose an item: )\nfi\n     list_items=\"\" \n        \n    list_items=\\$(printf '\"%s\", ' \"\\$@\") \n    list_items=\\${list_items%, } \n\nosascript << eof\n    tell app \"Finder\"\n    activate\n    choose from list { \\$list_items } with prompt \"\\$prompt_text\"\n    end tell\neof\n}\n\nchosen_list_item=(\\$( osa_choose_list   \"${1:option one}\" \"${2:option two}\"  \"${3:third option}\" \"${4:Nth option}\" ))\n\nprint \\$chosen_list_item\n\n\n\n",
+		"description": "osa_choose_list",
+		"scope": "source.zsh"
+	},
+	"osadir": {
+		"prefix": "osadir",
+		"body": "\n# Function to return the full POSIX path of the selected directory\n\n\n\nfunction osa_direc_browser {\n\nosascript << eof\ntell app \"Finder\"\n     activate\n     set f to POSIX path of ((choose folder with prompt \\\\\n     \"Select a directory (folder):\\\\\n       \\$Example\") as string) \n     end\neof\n\n}\n\nExample=${0:/path/to/nowhere}\n\ndirec_path_array=(\\$( osa_direc_browser ))\n\nprint \\$direc_path_array",
+		"description": "osa_direc_browser",
+		"scope": "source.zsh"
+	},
+	"osadd": {
+		"prefix": "osadd",
+		"body": "#  function osa_display_dialog takes up to three arguments (button item options)\n#  supplied after invoking the function.\n\n\nfunction osa_display_dialog {\n\n#  Display times out according to the variable \\$timeout in seconds (defaults to 15 sec).\n\n    if [[ -z \\$timeout ]];then\n        timeout='15'\n    fi\n\n# The variable \\$dialogue_text is an array that contains the text displayed in the window.\n\n    if [[ -z \\$dialogue_text ]];then\n        dialogue_text=( Choose a button: )\n    fi\n    \n    \n    if (( \\$# > 3 || \\$# == 0 )); then\n        print \"Usage:  list up to 3 button names, with the last as default choice (eg: No 42 OK )\"\n        return 11\n    fi\n    \n    # Thanks to Gary Kerbaugh for the next five lines\n    button_items=\"\" \n    for argument in \"\\$@\"; do \n       button_items=\\${button_items}\\\\\"\\${argument}'\", ' \n    done \n    button_items=\\${button_items%, } \n  \n    if (( \\$# == 3 ));then\n        def_but=\"\\$3\"\n    elif (( \\$# == 2 ));then\n        def_but=\"\\$2\"\n    else\n        def_but=\"\\$1\"    \n    fi\n    \nosascript << eof\n    tell app \"Finder\"\n    activate\n    set r to display dialog \"\\$dialogue_text\" buttons { \\$button_items } with icon caution giving up after \\$timeout default button \"\\$def_but\"\n    set ButtonChoice to button returned of r\n    end tell\neof\n}\n\n\noption_array=(\\$( osa_display_dialog  \"${1:option one}\" \"${2:option two}\"  \"${3:default option}\" ))\n\nprint \\$option_array\n\n\n\n\n\n",
+		"description": "osa_display_dialog",
+		"scope": "source.zsh"
+	},
+	"osafile": {
+		"prefix": "osafile",
+		"body": "# Function to browse and select files\n# Returns the POSIX path of the file selected\n\nfunction osa_file_browser {\nosascript << eof\ntell app \"Finder\"\n     activate\n     set f to POSIX path of ((choose file with prompt \\\\\n     \"Select a file:\\\\\n       \\$Example\") as string) \n     end\neof\n}\n\nExample=${0:/path/to/nowhere}\n\nfile_path_array=(\\$( osa_file_browser ))\n\nprint \\$file_path_array",
+		"description": "osa_file_browser",
+		"scope": "source.zsh"
+	},
+	"osa": {
+		"prefix": "osa",
+		"body": "osascript << eof\n    tell app \"Finder\"\n       activate\n       ${0:#applescript code}\n    end tell\neof",
+		"description": "osa_generic",
+		"scope": "source.zsh"
+	},
+	"plain": {
+		"prefix": "plain",
+		"body": "\\e[0m ",
+		"description": "plain",
+		"scope": "source.zsh"
+	},
+	"reverse": {
+		"prefix": "reverse",
+		"body": "\\e[7m ",
+		"description": "reverse-video",
+		"scope": "source.zsh"
+	},
+	"underscore": {
+		"prefix": "underscore",
+		"body": "\\e[4m ",
+		"description": "underscore",
+		"scope": "source.zsh"
+	},
+	"until": {
+		"prefix": "until",
+		"body": "until [[ ${1:condition} ]]; do\n\t${0:#statements}\ndone",
+		"description": "until … done",
+		"scope": "source.zsh"
+	},
+	"while": {
+		"prefix": "while",
+		"body": "while [[ ${1:condition} ]]; do\n\t${0:#statements}\ndone",
+		"description": "while loop",
+		"scope": "source.zsh"
+	}
+}

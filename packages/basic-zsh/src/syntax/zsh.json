@@ -1,0 +1,661 @@
+{
+  "bundleUUID": "E6147376-0C32-40EE-97CF-B33F8AF559DB",
+  "fileTypes": [
+    "zsh",
+    "aliases",
+    "aliases.local",
+    "environment",
+    "environment.local",
+    "environment.xtal",
+    "functions",
+    "functions.local",
+    "zshrc",
+    "zshenv",
+    "zlogin",
+    "zprofile",
+    "exam"
+  ],
+  "firstLineMatch": "^#(!|).*(zsh|compdef|autoload)*",
+  "foldingStartMarker": "\\{",
+  "foldingStopMarker": "\\}",
+  "keyEquivalent": "^@z",
+  "name": "ZSH",
+  "patterns": [
+    {
+      "match": "\\b(time)\\b",
+      "name": "support.function.zsh"
+    },
+    {
+      "match": ";|&&|&|\\|\\|",
+      "name": "keyword.operator.list.zsh"
+    },
+    {
+      "match": "[|!]",
+      "name": "keyword.operator.pipe.zsh"
+    },
+    {
+      "begin": "(\\[{2})",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.logical-expression.zsh"
+        }
+      },
+      "end": "(\\]{2})",
+      "name": "meta.scope.logical-expression.zsh",
+      "patterns": [
+        {
+          "comment": "do we want a special rule for ( expr )?",
+          "match": "==|!=|&&|!|\\|\\|",
+          "name": "keyword.operator.logical.zsh"
+        },
+        {
+          "include": "$self"
+        }
+      ]
+    },
+    {
+      "begin": "(\\({2})",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.expression.zsh"
+        }
+      },
+      "end": "(\\){2})",
+      "name": "meta.scope.expression.zsh",
+      "patterns": [
+        {
+          "include": "$self"
+        }
+      ]
+    },
+    {
+      "begin": "(\\()",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.subshell.zsh"
+        }
+      },
+      "end": "(\\))",
+      "name": "meta.scope.subshell.zsh",
+      "patterns": [
+        {
+          "include": "$self"
+        }
+      ]
+    },
+    {
+      "begin": "(?<=\\s|^)(\\{)(?=\\s|$)",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.group.zsh"
+        }
+      },
+      "end": "(?<=^|;)\\s*(\\})",
+      "name": "meta.scope.group.zsh",
+      "patterns": [
+        {
+          "include": "$self"
+        }
+      ]
+    },
+    {
+      "match": "\\\\.",
+      "name": "constant.character.escape.zsh"
+    },
+    {
+      "begin": "'",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.zsh"
+        }
+      },
+      "end": "'",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.zsh"
+        }
+      },
+      "name": "string.quoted.single.zsh"
+    },
+    {
+      "begin": "\\$?\"",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.zsh"
+        }
+      },
+      "end": "\"",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.zsh"
+        }
+      },
+      "name": "string.quoted.double.zsh",
+      "patterns": [
+        {
+          "match": "\\\\(\\$|`|\"|\\|\\n)",
+          "name": "constant.character.escape.zsh"
+        },
+        {
+          "include": "#variable"
+        }
+      ]
+    },
+    {
+      "begin": "\\$'",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.zsh"
+        }
+      },
+      "end": "'",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.zsh"
+        }
+      },
+      "name": "string.quoted.single.dollar.zsh",
+      "patterns": [
+        {
+          "match": "\\\\(a|b|e|f|n|r|t|v|\\\\|')",
+          "name": "constant.character.escape.ansi-c.zsh"
+        },
+        {
+          "match": "\\\\[0-9]{3}",
+          "name": "constant.character.escape.octal.zsh"
+        },
+        {
+          "match": "\\\\x[0-9a-fA-F]{2}",
+          "name": "constant.character.escape.hex.zsh"
+        },
+        {
+          "match": "\\\\c.",
+          "name": "constant.character.escape.control-char.zsh"
+        }
+      ]
+    },
+    {
+      "match": "(?<=\\s|:|=|^)~",
+      "name": "keyword.operator.tilde.zsh"
+    },
+    {
+      "include": "#variable"
+    },
+    {
+      "begin": "`",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.zsh"
+        }
+      },
+      "end": "`",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.zsh"
+        }
+      },
+      "name": "string.interpolated.backtick.zsh",
+      "patterns": [
+        {
+          "match": "\\\\[`\\\\$]",
+          "name": "constant.character.escape.zsh"
+        }
+      ]
+    },
+    {
+      "begin": "\\$\\({2}",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.zsh"
+        }
+      },
+      "end": "\\){2}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.zsh"
+        }
+      },
+      "name": "string.other.math.zsh"
+    },
+    {
+      "begin": "\\$\\(",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.zsh"
+        }
+      },
+      "end": "\\)",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.zsh"
+        }
+      },
+      "name": "string.interpolated.dollar.zsh",
+      "patterns": [
+        {
+          "include": "$self"
+        }
+      ]
+    },
+    {
+      "begin": "[><]\\(",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.zsh"
+        }
+      },
+      "end": "\\)",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.zsh"
+        }
+      },
+      "name": "string.interpolated.process-substitution.zsh"
+    },
+    {
+      "begin": "(<<)-(\"|'|)(RUBY)\\2",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.operator.heredoc.zsh"
+        },
+        "3": {
+          "name": "keyword.control.heredoc-token.zsh"
+        }
+      },
+      "captures": {
+        "0": {
+          "name": "punctuation.definition.string.zsh"
+        }
+      },
+      "contentName": "source.ruby.embedded.zsh",
+      "end": "^\\t*(RUBY)$",
+      "endCaptures": {
+        "1": {
+          "name": "keyword.control.heredoc-token.zsh"
+        }
+      },
+      "name": "string.unquoted.heredoc.no-indent.ruby.zsh",
+      "patterns": [
+        {
+          "include": "source.ruby"
+        }
+      ]
+    },
+    {
+      "begin": "(<<)(\"|'|)(RUBY)\\2",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.operator.heredoc.zsh"
+        },
+        "3": {
+          "name": "keyword.control.heredoc-token.zsh"
+        }
+      },
+      "captures": {
+        "0": {
+          "name": "punctuation.definition.string.zsh"
+        }
+      },
+      "contentName": "source.ruby.embedded.zsh",
+      "end": "^(RUBY)$",
+      "endCaptures": {
+        "1": {
+          "name": "keyword.control.heredoc-token.zsh"
+        }
+      },
+      "name": "string.unquoted.heredoc.ruby.zsh",
+      "patterns": [
+        {
+          "include": "source.ruby"
+        }
+      ]
+    },
+    {
+      "begin": "(<<)-(\"|'|)(APPLESCRIPT)\\2",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.operator.heredoc.zsh"
+        },
+        "3": {
+          "name": "keyword.control.heredoc-token.zsh"
+        }
+      },
+      "captures": {
+        "0": {
+          "name": "punctuation.definition.string.zsh"
+        }
+      },
+      "contentName": "source.applescript.embedded.zsh",
+      "end": "^\\t*(APPLESCRIPT)$",
+      "endCaptures": {
+        "1": {
+          "name": "keyword.control.heredoc-token.zsh"
+        }
+      },
+      "name": "string.unquoted.heredoc.no-indent.applescript.zsh",
+      "patterns": [
+        {
+          "include": "source.applescript"
+        }
+      ]
+    },
+    {
+      "begin": "(<<)(\"|'|)(APPLESCRIPT)\\2",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.operator.heredoc.zsh"
+        },
+        "3": {
+          "name": "keyword.control.heredoc-token.zsh"
+        }
+      },
+      "captures": {
+        "0": {
+          "name": "punctuation.definition.string.zsh"
+        }
+      },
+      "contentName": "source.applescript.embedded.zsh",
+      "end": "^(APPLESCRIPT)$",
+      "endCaptures": {
+        "1": {
+          "name": "keyword.control.heredoc-token.zsh"
+        }
+      },
+      "name": "string.unquoted.heredoc.applescript.zsh",
+      "patterns": [
+        {
+          "include": "source.applescript"
+        }
+      ]
+    },
+    {
+      "begin": "(<<)-(\"|'|)(HTML)\\2",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.operator.heredoc.zsh"
+        },
+        "3": {
+          "name": "keyword.control.heredoc-token.zsh"
+        }
+      },
+      "captures": {
+        "0": {
+          "name": "punctuation.definition.string.zsh"
+        }
+      },
+      "contentName": "text.html.embedded.zsh",
+      "end": "^\\t*(HTML)$",
+      "endCaptures": {
+        "1": {
+          "name": "keyword.control.heredoc-token.zsh"
+        }
+      },
+      "name": "string.unquoted.heredoc.no-indent.html.zsh",
+      "patterns": [
+        {
+          "include": "text.html.basic"
+        }
+      ]
+    },
+    {
+      "begin": "(<<)(\"|'|)(HTML)\\2",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.operator.heredoc.zsh"
+        },
+        "3": {
+          "name": "keyword.control.heredoc-token.zsh"
+        }
+      },
+      "captures": {
+        "0": {
+          "name": "punctuation.definition.string.zsh"
+        }
+      },
+      "contentName": "text.html.embedded.zsh",
+      "end": "^(HTML)$",
+      "endCaptures": {
+        "1": {
+          "name": "keyword.control.heredoc-token.zsh"
+        }
+      },
+      "name": "string.unquoted.heredoc.html.zsh",
+      "patterns": [
+        {
+          "include": "text.html.basic"
+        }
+      ]
+    },
+    {
+      "begin": "(<<)-(\"|'|)(MARKDOWN)\\2",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.operator.heredoc.zsh"
+        },
+        "3": {
+          "name": "keyword.control.heredoc-token.zsh"
+        }
+      },
+      "captures": {
+        "0": {
+          "name": "punctuation.definition.string.zsh"
+        }
+      },
+      "contentName": "text.html.markdown.embedded.zsh",
+      "end": "^\\t*(MARKDOWN)$",
+      "endCaptures": {
+        "1": {
+          "name": "keyword.control.heredoc-token.zsh"
+        }
+      },
+      "name": "string.unquoted.heredoc.no-indent.markdown.zsh",
+      "patterns": [
+        {
+          "include": "text.html.markdown"
+        }
+      ]
+    },
+    {
+      "begin": "(<<)(\"|'|)(MARKDOWN)\\2",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.operator.heredoc.zsh"
+        },
+        "3": {
+          "name": "keyword.control.heredoc-token.zsh"
+        }
+      },
+      "captures": {
+        "0": {
+          "name": "punctuation.definition.string.zsh"
+        }
+      },
+      "contentName": "text.html.markdown.embedded.zsh",
+      "end": "^(MARKDOWN)$",
+      "endCaptures": {
+        "1": {
+          "name": "keyword.control.heredoc-token.zsh"
+        }
+      },
+      "name": "string.unquoted.heredoc.markdown.zsh",
+      "patterns": [
+        {
+          "include": "text.html.markdown"
+        }
+      ]
+    },
+    {
+      "begin": "(<<)-(\"|'|)\\\\?(\\w+)\\2",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.operator.heredoc.zsh"
+        },
+        "3": {
+          "name": "keyword.control.heredoc-token.zsh"
+        }
+      },
+      "captures": {
+        "0": {
+          "name": "punctuation.definition.string.zsh"
+        }
+      },
+      "end": "^\\t*(\\3)$",
+      "endCaptures": {
+        "1": {
+          "name": "keyword.control.heredoc-token.zsh"
+        }
+      },
+      "name": "string.unquoted.heredoc.no-indent.zsh"
+    },
+    {
+      "begin": "(<<)(\"|'|)\\\\?(\\w+)\\2",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.operator.heredoc.zsh"
+        },
+        "3": {
+          "name": "keyword.control.heredoc-token.zsh"
+        }
+      },
+      "captures": {
+        "0": {
+          "name": "punctuation.definition.string.zsh"
+        }
+      },
+      "end": "^(\\3)$",
+      "endCaptures": {
+        "1": {
+          "name": "keyword.control.heredoc-token.zsh"
+        }
+      },
+      "name": "string.unquoted.heredoc.zsh"
+    },
+    {
+      "captures": {
+        "1": {
+          "name": "keyword.operator.herestring.zsh"
+        },
+        "2": {
+          "name": "string.quoted.single.herestring.zsh"
+        },
+        "3": {
+          "name": "punctuation.definition.string.begin.zsh"
+        },
+        "4": {
+          "name": "punctuation.definition.string.end.zsh"
+        }
+      },
+      "match": "(<<<)((')[^']*('))",
+      "name": "meta.herestring.zsh"
+    },
+    {
+      "captures": {
+        "1": {
+          "name": "keyword.operator.herestring.zsh"
+        },
+        "2": {
+          "name": "string.quoted.double.herestring.zsh"
+        },
+        "3": {
+          "name": "punctuation.definition.string.begin.zsh"
+        },
+        "6": {
+          "name": "punctuation.definition.string.end.zsh"
+        }
+      },
+      "match": "(<<<)((\")(\\\\(\"|\\\\)|[^\"])*(\"))",
+      "name": "meta.herestring.zsh"
+    },
+    {
+      "captures": {
+        "1": {
+          "name": "keyword.operator.herestring.zsh"
+        },
+        "2": {
+          "name": "string.unquoted.herestring.zsh"
+        }
+      },
+      "match": "(<<<)(([^\\s\\\\]|\\\\.)+)",
+      "name": "meta.herestring.zsh"
+    },
+    {
+      "comment": "valid: &>word >&word >word [n]>&[n] [n]<word [n]>word [n]>>word [n]<&word (last one is duplicate)",
+      "match": "&>|\\d*>&\\d*|\\d*(>>|>|<)|\\d*<&|\\d*<>",
+      "name": "keyword.operator.redirect.zsh"
+    },
+    {
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.comment.zsh"
+        }
+      },
+      "match": "(?<!\\$)(#)(?!\\{).*$\\n?",
+      "name": "comment.line.number-sign.zsh"
+    },
+    {
+      "captures": {
+        "1": {
+          "name": "entity.name.function.zsh"
+        },
+        "2": {
+          "name": "punctuation.definition.arguments.zsh"
+        }
+      },
+      "match": "\\b([^ \\t\\n]*)\\s*(\\(\\))",
+      "name": "meta.function.zsh"
+    },
+    {
+      "match": "\\b(?:if|then|else|elif|fi|for|in|do|done|select|case|continue|esac|while|until)\\b",
+      "name": "keyword.control.zsh"
+    },
+    {
+      "match": "\\b(?:export)\\b",
+      "name": "storage.modifier.zsh"
+    }
+  ],
+  "repository": {
+    "variable": {
+      "patterns": [
+        {
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.variable.zsh"
+            }
+          },
+          "match": "(\\$)[-*@#?$!0_]",
+          "name": "variable.other.special.zsh"
+        },
+        {
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.variable.zsh"
+            }
+          },
+          "match": "(\\$)[1-9]",
+          "name": "variable.other.positional.zsh"
+        },
+        {
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.variable.zsh"
+            }
+          },
+          "match": "(\\$)[a-zA-Z_][a-zA-Z0-9_]*",
+          "name": "variable.other.normal.zsh"
+        },
+        {
+          "begin": "\\$\\{",
+          "captures": {
+            "0": {
+              "name": "punctuation.definition.variable.zsh"
+            }
+          },
+          "end": "\\}",
+          "name": "variable.other.bracket.zsh"
+        }
+      ]
+    }
+  },
+  "scopeName": "source.zsh",
+  "uuid": "60ED839F-D78D-49F0-9D0E-17446CC55E83"
+}
