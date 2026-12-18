@@ -1,0 +1,102 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    tags: ['*']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 12
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: pnpm
+      - run: xvfb-run -a make test
+
+  package:
+    if: github.ref_type == 'tag'
+    needs: test
+    runs-on: ubuntu-latest
+    outputs:
+      extensions: ${{ steps.changed.outputs.extensions }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 12
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: pnpm
+      - id: changed
+        run: |
+          prev=$(git describe --tags --abbrev=0 HEAD^ 2>/dev/null) || prev=$(git hash-object -t tree /dev/null)
+          for e in $(ls packages); do
+            git diff --quiet "$prev" HEAD -- "packages/$e" || exts="$exts $e"
+          done
+          echo "extensions=$(jq -cn '$ARGS.positional' --args $exts)" >> "$GITHUB_OUTPUT"
+          for e in $exts; do make "out/$e.vsix"; done
+      - uses: actions/upload-artifact@v7
+        with:
+          name: vsix
+          path: out/*.vsix
+          if-no-files-found: ignore
+
+  release:
+    if: needs.package.outputs.extensions != '[]'
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: vsix
+          path: out
+      - run: gh release create "$GITHUB_REF_NAME" out/*.vsix --repo "$GITHUB_REPOSITORY" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  publish:
+    needs: [package, release]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    strategy:
+      fail-fast: false
+      matrix:
+        extension: ${{ fromJSON(needs.package.outputs.extensions) }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: vsix
+          path: out
+      - name: Publish to Open VSX
+        uses: HaaLeo/publish-vscode-extension@v2
+        continue-on-error: ${{ secrets.OPEN_VSX_TOKEN == '' }}
+        with:
+          pat: ${{ secrets.OPEN_VSX_TOKEN }}
+          trustedPublishing: ${{ secrets.OPEN_VSX_TOKEN == '' }}
+          extensionFile: out/${{ matrix.extension }}.vsix
+      - name: Publish to Visual Studio Marketplace
+        uses: HaaLeo/publish-vscode-extension@v2
+        continue-on-error: ${{ secrets.VS_MARKETPLACE_TOKEN == '' }}
+        with:
+          pat: ${{ secrets.VS_MARKETPLACE_TOKEN }}
+          trustedPublishing: ${{ secrets.VS_MARKETPLACE_TOKEN == '' }}
+          registryUrl: https://marketplace.visualstudio.com
+          extensionFile: out/${{ matrix.extension }}.vsix

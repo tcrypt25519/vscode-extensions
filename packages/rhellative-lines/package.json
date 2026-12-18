@@ -1,14 +1,29 @@
 {
   "name": "rhellative-lines",
-  "displayName": "rhellative-lines",
-  "description": "Shows lines zsh scope-relative line numbers next to the absolute ones.",
+  "displayName": "Rhellative Lines",
+  "description": "Shows zsh scope-relative line numbers next to the absolute ones.",
   "version": "0.1.0",
-  "repository": "https://github.com/tcrypt25519/rhellative-lines",
+  "license": "MIT",
+  "author": {
+    "name": "tcrypt"
+  },
+  "publisher": "tcrypt",
+  "homepage": "https://github.com/tcrypt25519/vscode-extensions/tree/main/packages/rhellative-lines",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tcrypt25519/vscode-extensions"
+  },
   "engines": {
     "vscode": "^1.150.0"
   },
   "categories": [
     "Other"
+  ],
+  "keywords": [
+    "zsh",
+    "shell",
+    "line numbers",
+    "scope-relative"
   ],
   "activationEvents": [
     "onLanguage:shellscript",
