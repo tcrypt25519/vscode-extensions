@@ -52,8 +52,8 @@ suite("zshLineNumbers", () => {
 
 	test("non function braces keep the enclosing numbering", () => {
 		assert.deepStrictEqual(nums("a\n{\n  b\n} >&2\nc"), [1, 2, 3, 4, 5]);
-		// biome-ignore lint/suspicious/noTemplateCurlyInString: zsh source
 		assert.deepStrictEqual(
+			// biome-ignore lint/suspicious/noTemplateCurlyInString: zsh source
 			nums("f() {\n  {\n    a\n  }\n  echo ${x} {a,b} ${#arr}\n  b\n}"),
 			[1, 1, 2, 3, 4, 5, 6],
 		);

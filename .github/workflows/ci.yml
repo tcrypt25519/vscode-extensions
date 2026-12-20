@@ -25,9 +25,18 @@ jobs:
           cache: pnpm
       - run: xvfb-run -a make test
 
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: biomejs/setup-biome@v2
+        with:
+          version: 2.6.11
+      - run: biome ci .
+
   package:
     if: github.ref_type == 'tag'
-    needs: test
+    needs: [test, check]
     runs-on: ubuntu-latest
     outputs:
       extensions: ${{ steps.changed.outputs.extensions }}
