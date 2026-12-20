@@ -1,7 +1,7 @@
 {
   "name": "rhellative-lines",
   "displayName": "Rhellative Lines",
-  "description": "Shows zsh scope-relative line numbers next to the absolute ones.",
+  "description": "Adds Zsh-style scope-relative line numbers next to the standard line number strip.",
   "version": "0.1.0",
   "license": "MIT",
   "author": {
@@ -17,6 +17,7 @@
     "vscode": "^1.150.0"
   },
   "categories": [
+    "Visualization",
     "Other"
   ],
   "keywords": [
@@ -29,6 +30,9 @@
     "onLanguage:shellscript",
     "onLanguage:zsh"
   ],
+  "bugs": {
+    "url": "https://github.com/tcrypt25519/vscode-extensions/issues"
+  },
   "main": "./out/extension.js",
   "devDependencies": {
     "@types/vscode": "^1.150.0",
