@@ -1,14 +1,14 @@
 {
-  "name": "vscode-extensions",
-  "private": true,
-  "devDependencies": {
-    "@types/mocha": "^10.0.10",
-    "@types/node": "24.x",
-    "@vscode/vsce": "^4.1.1",
-    "esbuild": "^0.28.2",
-    "eslint": "^10.5.0",
-    "ovsx": "^1.5.0",
-    "typescript": "^6.0.3",
-    "typescript-eslint": "^8.61.1"
-  }
+	"name": "vscode-extensions",
+	"private": true,
+	"devDependencies": {
+		"@types/mocha": "^10.0.10",
+		"@types/node": "24.x",
+		"@vscode/vsce": "^4.1.1",
+		"esbuild": "^0.28.2",
+		"eslint": "^10.5.0",
+		"ovsx": "^1.5.0",
+		"typescript": "^6.0.3",
+		"typescript-eslint": "^8.61.1"
+	}
 }

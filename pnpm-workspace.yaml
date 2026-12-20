@@ -1,7 +1,7 @@
 packages:
   - packages/*
 allowBuilds:
-  '@vscode/vsce-sign': true
+  "@vscode/vsce-sign": true
   esbuild: true
 minimumReleaseAgeExclude:
-  - '@types/vscode@1.150.0'
+  - "@types/vscode@1.150.0"

@@ -1,46 +1,46 @@
 {
-  "name": "rhellative-lines",
-  "displayName": "Rhellative Lines",
-  "description": "Adds Zsh-style scope-relative line numbers next to the standard line number strip.",
-  "version": "0.1.0",
-  "license": "MIT",
-  "author": {
-    "name": "tcrypt"
-  },
-  "publisher": "tcrypt",
-  "homepage": "https://github.com/tcrypt25519/vscode-extensions/tree/main/packages/rhellative-lines",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/tcrypt25519/vscode-extensions"
-  },
-  "engines": {
-    "vscode": "^1.150.0"
-  },
-  "categories": [
-    "Visualization",
-    "Other"
-  ],
-  "keywords": [
-    "zsh",
-    "shell",
-    "line numbers",
-    "scope-relative"
-  ],
-  "activationEvents": [
-    "onLanguage:shellscript",
-    "onLanguage:zsh"
-  ],
-  "bugs": {
-    "url": "https://github.com/tcrypt25519/vscode-extensions/issues"
-  },
-  "main": "./out/extension.js",
-  "devDependencies": {
-    "@types/vscode": "^1.150.0",
-    "@vscode/test-cli": "^0.0.15",
-    "@vscode/test-electron": "^3.0.0"
-  },
-  "overrides": {
-    "diff": "^8.0.4",
-    "serialize-javascript": "^7.0.6"
-  }
+	"name": "rhellative-lines",
+	"displayName": "Rhellative Lines",
+	"description": "Adds Zsh-style scope-relative line numbers next to the standard line number strip.",
+	"version": "0.1.0",
+	"license": "MIT",
+	"author": {
+		"name": "tcrypt"
+	},
+	"publisher": "tcrypt",
+	"homepage": "https://github.com/tcrypt25519/vscode-extensions/tree/main/packages/rhellative-lines",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/tcrypt25519/vscode-extensions"
+	},
+	"engines": {
+		"vscode": "^1.150.0"
+	},
+	"categories": [
+		"Visualization",
+		"Other"
+	],
+	"keywords": [
+		"zsh",
+		"shell",
+		"line numbers",
+		"scope-relative"
+	],
+	"activationEvents": [
+		"onLanguage:shellscript",
+		"onLanguage:zsh"
+	],
+	"bugs": {
+		"url": "https://github.com/tcrypt25519/vscode-extensions/issues"
+	},
+	"main": "./out/extension.js",
+	"devDependencies": {
+		"@types/vscode": "^1.150.0",
+		"@vscode/test-cli": "^0.0.15",
+		"@vscode/test-electron": "^3.0.0"
+	},
+	"overrides": {
+		"diff": "^8.0.4",
+		"serialize-javascript": "^7.0.6"
+	}
 }
