@@ -86,19 +86,9 @@ jobs:
         with:
           name: vsix
           path: out
-      # - name: Publish to Open VSX
-      #   uses: HaaLeo/publish-vscode-extension@v2
-      #   continue-on-error: ${{ secrets.OPEN_VSX_TOKEN == '' }}
-      #   with:
-      #     pat: ${{ secrets.OPEN_VSX_TOKEN }}
-      #     trustedPublishing: ${{ secrets.OPEN_VSX_TOKEN == '' }}
-      #     extensionFile: out/${{ matrix.extension }}.vsix
       - name: Publish to Visual Studio Marketplace
         uses: HaaLeo/publish-vscode-extension@v2
-        # continue-on-error: ${{ secrets.VS_MARKETPLACE_TOKEN == '' }}
         with:
-          # pat: ${{ secrets.VS_MARKETPLACE_TOKEN }}
-          # trustedPublishing: ${{ secrets.VS_MARKETPLACE_TOKEN == '' }}
           trustedPublishing: true
           registryUrl: https://marketplace.visualstudio.com
           extensionFile: out/${{ matrix.extension }}.vsix
