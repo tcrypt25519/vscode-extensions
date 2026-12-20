@@ -45,6 +45,7 @@ suite('zshLineNumbers', () => {
 
 	test('non function braces keep the enclosing numbering', () => {
 		assert.deepStrictEqual(nums('a\n{\n  b\n} >&2\nc'), [1, 2, 3, 4, 5]);
+		// biome-ignore lint/suspicious/noTemplateCurlyInString: zsh source
 		assert.deepStrictEqual(nums('f() {\n  {\n    a\n  }\n  echo ${x} {a,b} ${#arr}\n  b\n}'), [1, 1, 2, 3, 4, 5, 6]);
 	});
 
@@ -55,6 +56,7 @@ suite('zshLineNumbers', () => {
 
 	test('does not treat things that only look like headers as functions', () => {
 		assert.deepStrictEqual(nums('arr=()\nmyfunction x {\n  a\n}\nb'), [1, 2, 3, 4, 5]);
+		// biome-ignore lint/suspicious/noTemplateCurlyInString: zsh source
 		assert.deepStrictEqual(nums('echo ${#x}\n# f() {\na'), [1, 2, 3]);
 	});
 

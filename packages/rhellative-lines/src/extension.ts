@@ -21,9 +21,9 @@ const activeLineNumberColors = new Map([
 ]);
 
 function rebuildTypes() {
-	types.forEach(t => t.dispose());
+	types.forEach(t => { t.dispose(); });
 	types.clear();
-	activeTypes.forEach(t => t.dispose());
+	activeTypes.forEach(t => { t.dispose(); });
 	activeTypes.clear();
 	vscode.window.visibleTextEditors.forEach(update);
 }
@@ -50,15 +50,16 @@ function update(editor: vscode.TextEditor) {
 		zshLineNumbers(editor.document.getText().split(/\r?\n/))
 			.forEach((n, i) => {
 				if (n !== i + 1) {
-					((i === activeLine ? activeRanges : ranges)[n] ??= [])
-						.push(new vscode.Range(i, 0, i, 0));
+					const target = i === activeLine ? activeRanges : ranges;
+					target[n] ??= [];
+					target[n].push(new vscode.Range(i, 0, i, 0));
 				}
 			});
 	}
-	ranges.forEach((_, n) => types.has(n) || types.set(n, decoration(n, lineNumberColors, '#858585')));
-	activeRanges.forEach((_, n) => activeTypes.has(n) || activeTypes.set(n, decoration(n, activeLineNumberColors, '#c6c6c6')));
-	types.forEach((t, n) => editor.setDecorations(t, ranges[n] ?? []));
-	activeTypes.forEach((t, n) => editor.setDecorations(t, activeRanges[n] ?? []));
+	ranges.forEach((_, n) => { types.has(n) || types.set(n, decoration(n, lineNumberColors, '#858585')); });
+	activeRanges.forEach((_, n) => { activeTypes.has(n) || activeTypes.set(n, decoration(n, activeLineNumberColors, '#c6c6c6')); });
+	types.forEach((t, n) => { editor.setDecorations(t, ranges[n] ?? []); });
+	activeTypes.forEach((t, n) => { editor.setDecorations(t, activeRanges[n] ?? []); });
 }
 
 export function activate(context: vscode.ExtensionContext) {
@@ -70,7 +71,7 @@ export function activate(context: vscode.ExtensionContext) {
 		vscode.window.onDidChangeActiveColorTheme(() => rebuildTypes()),
 		vscode.workspace.onDidChangeConfiguration(e =>
 			e.affectsConfiguration('editor') && rebuildTypes()),
-		{ dispose: () => { types.forEach(t => t.dispose()); activeTypes.forEach(t => t.dispose()); } },
+		{ dispose: () => { types.forEach(t => { t.dispose(); }); activeTypes.forEach(t => { t.dispose(); }); } },
 	);
 	vscode.window.visibleTextEditors.forEach(update);
 }
